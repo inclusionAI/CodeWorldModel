@@ -121,11 +121,13 @@ PY=/path/to/serving-env/bin/python
 ```bash
 MODELS=/assets
 hf download inclusionAI/invoker-render-1.0 --local-dir "$MODELS/invoker-render-1.0" \
-  --include 'config.json' 'diffusion_pytorch_model*'
+  --include 'config.json' --include 'diffusion_pytorch_model*'
 hf download MiniMaxAI/MiniMax-H3 --local-dir "$MODELS/MiniMax-H3" \
-  --include 'Ref2VA/model_index.json' 'Ref2VA/text_encoder/*' 'Ref2VA/processor/*' 'Ref2VA/video_vae/*'
+  --include 'Ref2VA/model_index.json' --include 'Ref2VA/text_encoder/*' \
+  --include 'Ref2VA/processor/*' --include 'Ref2VA/video_vae/*'
 hf download Efficient-Large-Model/StreamRender-H3 --local-dir "$MODELS/StreamRender-H3" \
-  --include 'causal_decoder/*' 'configs/runtime.json' 'tae/*' 'LICENSE*' 'NOTICE'
+  --include 'causal_decoder/*' --include 'configs/runtime.json' \
+  --include 'tae/*' --include 'LICENSE*' --include 'NOTICE'
 ```
 
 **2. 准备 bundle。** 这一步检查下载是否完整，并写出一个指向这些文件的小配置目录，不复制权重。输出目录必须尚不存在。
@@ -157,7 +159,7 @@ BUNDLE=/assets/invoker-render/bundle
   --seed 42 --output-dir /outputs/invoker-render-001
 ```
 
-首图为 1344×768 的 RGB 图像。Proxy 视频为 1344×768、24 FPS，帧数为 `17*N+5`，不少于 39 帧。Prompt 默认使用训练时的[固定 system prompt](src/sglang/projects/minimax_h3/configs/system_prompt.txt)。输出目录必须是新的，运行成功后写出 `video.mp4` 和 `inference.json`。
+首图为 1344×768 的 RGB 图像（非 RGBA）。Proxy 视频为 448×256、24 FPS（编码前由运行时最近邻放大至 1344×768），帧数为 `17*N+5`，不少于 39 帧。Prompt 默认使用训练时的[固定 system prompt](src/sglang/projects/minimax_h3/configs/system_prompt.txt)。输出目录必须是新的，运行成功后写出 `video.mp4` 和 `inference.json`。
 
 **5. 打开浏览器客户端（可选）。** 它复用已经启动的服务。先启动 `web-adapter` 并等待 `http://127.0.0.1:18861/health` 就绪，再在另一终端启动 `web`：
 

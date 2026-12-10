@@ -121,11 +121,13 @@ PY=/path/to/serving-env/bin/python
 ```bash
 MODELS=/assets
 hf download inclusionAI/invoker-render-1.0 --local-dir "$MODELS/invoker-render-1.0" \
-  --include 'config.json' 'diffusion_pytorch_model*'
+  --include 'config.json' --include 'diffusion_pytorch_model*'
 hf download MiniMaxAI/MiniMax-H3 --local-dir "$MODELS/MiniMax-H3" \
-  --include 'Ref2VA/model_index.json' 'Ref2VA/text_encoder/*' 'Ref2VA/processor/*' 'Ref2VA/video_vae/*'
+  --include 'Ref2VA/model_index.json' --include 'Ref2VA/text_encoder/*' \
+  --include 'Ref2VA/processor/*' --include 'Ref2VA/video_vae/*'
 hf download Efficient-Large-Model/StreamRender-H3 --local-dir "$MODELS/StreamRender-H3" \
-  --include 'causal_decoder/*' 'configs/runtime.json' 'tae/*' 'LICENSE*' 'NOTICE'
+  --include 'causal_decoder/*' --include 'configs/runtime.json' \
+  --include 'tae/*' --include 'LICENSE*' --include 'NOTICE'
 ```
 
 **2. Prepare a bundle.** This checks the downloads and writes a small configuration directory that points at them. It does not copy weights. The output directory must not exist yet.
@@ -157,7 +159,7 @@ BUNDLE=/assets/invoker-render/bundle
   --seed 42 --output-dir /outputs/invoker-render-001
 ```
 
-The first image is 1344×768 RGB. The proxy video is 1344×768 at 24 FPS, with `17*N+5` frames and at least 39. The prompt defaults to the [frozen system prompt](src/sglang/projects/minimax_h3/configs/system_prompt.txt) the model was trained with. The output directory must be new; a completed run writes `video.mp4` and `inference.json`.
+The first image is 1344×768 RGB (not RGBA). The proxy video is 448×256 at 24 FPS (nearest-upscaled to 1344×768 before encoding), with `17*N+5` frames and at least 39. The prompt defaults to the [frozen system prompt](src/sglang/projects/minimax_h3/configs/system_prompt.txt) the model was trained with. The output directory must be new; a completed run writes `video.mp4` and `inference.json`.
 
 **5. Open the browser client (optional).** It reuses the running service. Start `web-adapter` first and wait until `http://127.0.0.1:18861/health` is listening, then start `web` in another terminal:
 

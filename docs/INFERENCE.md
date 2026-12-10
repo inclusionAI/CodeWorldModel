@@ -55,11 +55,13 @@ Inference needs three model releases. The selected files total about 216 GB: 132
 MODELS=/assets
 
 hf download inclusionAI/invoker-render-1.0 --local-dir "$MODELS/invoker-render-1.0" \
-  --include 'config.json' 'diffusion_pytorch_model*'
+  --include 'config.json' --include 'diffusion_pytorch_model*'
 hf download MiniMaxAI/MiniMax-H3 --local-dir "$MODELS/MiniMax-H3" \
-  --include 'Ref2VA/model_index.json' 'Ref2VA/text_encoder/*' 'Ref2VA/processor/*' 'Ref2VA/video_vae/*'
+  --include 'Ref2VA/model_index.json' --include 'Ref2VA/text_encoder/*' \
+  --include 'Ref2VA/processor/*' --include 'Ref2VA/video_vae/*'
 hf download Efficient-Large-Model/StreamRender-H3 --local-dir "$MODELS/StreamRender-H3" \
-  --include 'causal_decoder/*' 'configs/runtime.json' 'tae/*' 'LICENSE*' 'NOTICE'
+  --include 'causal_decoder/*' --include 'configs/runtime.json' \
+  --include 'tae/*' --include 'LICENSE*' --include 'NOTICE'
 ```
 
 MiniMax-H3 and StreamRender-H3 are distributed under the MiniMax H3 Community License Agreement. Accept its terms on each model page before downloading. The `bidirectional_lora/` folder in the Invoker-Render release is not used for streaming inference.
