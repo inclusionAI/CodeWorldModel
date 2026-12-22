@@ -8,7 +8,7 @@ debugpy
 numpy==2.1.0
 fvcore==0.1.5.post20221221
 jsonc_parser==1.1.5
-pyarrow==22.0.0
+pyarrow==23.0.1
 pandas==2.3.3
 einops==0.8.1
 omegaconf==2.3.0
