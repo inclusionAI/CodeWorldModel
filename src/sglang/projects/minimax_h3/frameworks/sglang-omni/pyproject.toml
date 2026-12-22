@@ -23,7 +23,7 @@ dependencies = [
     "torch==2.14.1",
     "torchvision==0.29.1",
     "accelerate>=0.27.0",     # init_empty_weights for meta initialization
-    "transformers==5.19.0",  # Match the pinned sglang stack
+    "transformers==5.25.0",  # Match the pinned sglang stack
     "safetensors>=0.4.3",     # Direct weight loading
     "pillow>=10.0.0",         # Required by AutoImageProcessor
     "huggingface-hub[hf_xet]>=0.36.0",# HF model downloads with Xet transport
