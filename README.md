@@ -109,7 +109,7 @@ Unchecked items have not been published. Model weights are hosted on Hugging Fac
 
 ## Quick Start
 
-**Requirements:** Linux, Python 3.11 or 3.12, and NVIDIA CUDA. Inference uses eight ≥96 GiB GPUs on one node (e.g. H200 / B200; measured peak ~86–93 GiB/GPU). There is no standalone lockfile; provision the environment with the [environment guide](docs/INFERENCE.md#environment), then check it from the repository root:
+**Requirements:** Linux, Python 3.11 or 3.12, and NVIDIA CUDA. Inference uses eight ≥96 GiB GPUs on one node (measured peak ~86–93 GiB/GPU). There is no standalone lockfile; provision the environment with the [environment guide](docs/INFERENCE.md#environment), then check it from the repository root:
 
 ```bash
 PY=/path/to/serving-env/bin/python

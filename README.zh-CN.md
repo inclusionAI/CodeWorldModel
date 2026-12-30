@@ -109,7 +109,7 @@ Code World Model 2.0 把世界状态交给上游引擎维护，把渲染交给�
 
 ## 快速开始
 
-**环境要求：** Linux、Python 3.11 或 3.12、NVIDIA CUDA。推理使用单机八张 ≥96 GiB GPU（如 H200 / B200，实测峰值约 86–93 GiB/卡）。项目没有独立的 lockfile，请按[环境指南](docs/INFERENCE.md#environment)准备环境，然后在仓库根目录检查：
+**环境要求：** Linux、Python 3.11 或 3.12、NVIDIA CUDA。推理使用单机八张 ≥96 GiB GPU（实测峰值约 86–93 GiB/卡）。项目没有独立的 lockfile，请按[环境指南](docs/INFERENCE.md#environment)准备环境，然后在仓库根目录检查：
 
 ```bash
 PY=/path/to/serving-env/bin/python
