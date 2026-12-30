@@ -6,7 +6,7 @@ This guide covers the native SGLang/SGLang-Omni deployment of **Invoker-Render**
 
 ## Environment
 
-Use a compatible Linux NVIDIA CUDA environment and Python 3.11 or 3.12. The production topology requires eight GPUs on one node. Measured GPU memory with the released FP32→BF16 weights is ~81–84 GiB/GPU after load and ~86–93 GiB/GPU during inference, so plan for eight ≥96 GiB GPUs (e.g. H200 / B200). The state reservation is a deployment budget, not a minimum GPU-memory specification.
+Use a compatible Linux NVIDIA CUDA environment and Python 3.11 or 3.12. The production topology requires eight GPUs on one node. Measured GPU memory with the released FP32→BF16 weights is ~81–84 GiB/GPU after load and ~86–93 GiB/GPU during inference, so plan for eight ≥96 GiB GPUs. The state reservation is a deployment budget, not a minimum GPU-memory specification.
 
 Provision the serving environment against the vendored [SGLang package manifest](../src/sglang/python/pyproject.toml) and [Omni package manifest](../src/sglang/projects/minimax_h3/frameworks/sglang-omni/pyproject.toml). These describe a multi-model runtime, not a minimal Invoker-Render-only installation. Preserve Omni's resolver overrides. In particular, do not combine incompatible `cache-dit` requirements from SGLang's optional diffusion extras and Omni, or bypass resolution with `--no-deps`.
 
